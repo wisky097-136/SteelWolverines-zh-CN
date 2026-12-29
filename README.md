@@ -1,3 +1,118 @@
+# 《西线暗潮》第一关 + 第二关 试玩 Demo（v0.3）
+
+Steel Wolverines: Modern Armored Combat **0.8.6.2**  
+内容：`ru1_start` 道闸（Kybartai–Nesterov A7 公路口岸）＋ `ru1_a` 界限营地（旧林场，三方撞车）
+
+一键安装：双击根目录 `install.cmd`；一键卸载：双击 `uninstall.cmd`。详细安装/卸载/兼容说明见 `INSTALL_NOTES.md`，逐项验收见 `ACCEPTANCE_TEST_v0.3.md`。
+
+---
+
+## 一、当天群友/用户意见落实情况
+
+### 第一关
+- **A7 禁止越境线**：横贯整张地图（东西两段行 19，中部折向行 15），全图可见；三个目标点移到线后俄军一侧并离线约 1–2 格：A7 公路 (7,21)、检查站 (15,17)、铁路路基 (21,17)。
+- **判定**：A7 线所有单位（步兵/车辆/坦克）禁越，越线判负；铁路路基仅坦克禁上、步兵与其他车辆可通行。规则提示合并为三行，贴在 A7 线旁，出发前可见。
+- **敌军 +50%**：初始 + 增援共 **42 个目标**，至少两路冲击：北侧（north）4 波 + 东北（northeast）2 波，共 6 波 28 个增援 + 14 初始。
+- **长钉**：第一关给 **1 辆 KTO Rosomak-S**（Spike-LR 小组，顶攻）；仅一辆。
+- **收入**：第一关起使用现有幅度 ×1.5：`pay_lp 180`、`establishment_lp 375`。
+- **弹药与缺弹原因**：T-72B3 仍为 0.3 基数；按你提供的 Gemini 定稿在 `ru1_start` 简报末尾和第 1 张战前卡加入缺弹原因（其余封存古谢夫、陆路过境配额受限、启封手续未下达）。实测 16 回合版可打通。
+- **反无人机**：MP-155 霰弹枪为俄军摩步/侦察/VDV 等班组标配；APS 可选装（作为模组，见下）。
+- **FPV / 无人车 / 其他支援梯度**：
+  - 第一关 **不免费给攻击无人机**：`start_roster.artillery_support=[]`；三架一组的 VT-40 FPV 支援 **从支援栏隐藏**（`base_support` 不再含 `fpv_drone`），避免第一章就出现成建制 FPV。
+  - FPV 后续梯度预留在 `campaign.artillery_order`：40 LP/组、5 LP/任务维护、当前 Demo 上限 3 组（9 架），用于后续章节恢复；第二关继承第一关部队/上限，但本 Demo 内不作为主推。
+  - Kurier 无人车（机枪）与俄方无人机操作组（无线）初始即在俄军装备目录可购；`ru_fpv_operator_wireless` 价格 50 LP；Kurier 25 LP。
+  - 后续关卡再按批次开放 Ka-52M（305 产品）、Msta-S、Su-34、Ka-52M/Su-34 等支援。
+- **VDV 分批解锁**（不一次全开）：
+  - 第一关结算后：`ru_verba_manpad_team`、`vdv_fireteam`（VDV 空降兵班）、`bmd_4m`（BMD-4M 空降步战车，基础型，70 LP）。
+  - 第二关结算后：`ru_sniper_pair`、`btr_mdm`（BTR-MDM）、`vdv_atgm_team`（VDV 反坦克组）。
+  - `2s25_sprut_sd`、更多 VDV 留后续批次；VDV 剧情已开始铺垫，后续可加戏。
+
+### 第二关（按你打完 16 回合版后的最新反馈调整）
+- **地图**：改用紧凑 **32×32** 森林营地（旧版 40×40 且林地约 43% 过于空旷/复杂）；开阔地、林地、田地比例接近官方小图；作战区域位于中北部。
+- **时间**：`turn_limit` **12 回合**（你建议 12；实测 12 回合下第 1 回合显示 1/12）。
+- **作战位置与剧情一致**：
+  - BPR“界限”支队（12 个目标）仍据守营地核心与南侧哨卡：Technical Kord×2、Ural-4320 (BPR)×2、BPR Fireteam×8。
+  - 北约回收清理分队从**北侧远处向营地推进**（任务级 AI 覆盖：`ai_behavior_override=attack`、`ai_target_override` 指向营地核心），不再开局已在营地里：M2A4 Bradley×2、M-ATV M1240A1 (HMG)×3、M113A2×1、US Rifle Squad×5、US M3A1 MAAWS Team×2。
+  - 敌军共 **25 个目标、17 MV**（原 20 目标/13 MV）；`enemy_budget_lp=420`；无增援。
+  - 同步按 Gemini 定稿修改：`ru1_a_pre_02` 美军数量描述、`battle_briefings.ru1_a` 敌情/我方/任务说明、`ru1_a_post_02` 明确“清剿‘界限’营地、灭口 BPR 成员才是此行首要目标”（并按你之前要求同步界限车队战后三处表述）。
+- **继承与部署上限**：第二关继承第一关幸存部队（有截图与存档验证）。旧版上限 `deploy_tank_cap=1 / attachment_cap=4` 导致玩家第一关练出的 4 坦克/6 配属在第二关被隐藏；已改为 **`4 / 8`**，与第一关部队/关卡规模匹配。
+- **标记与位置**：发电机/电台车标签移近蓝色占领圈（`-112,64`）；北约信号车目标在北侧路口 **(8,11)**。
+- **删除炊事帐篷“禁止开火区”**：原版与 Demo 均没有可执行的禁射判定，该区既无实际规则又会让玩家困惑。已从地图（清林/空地/水域/地标）、运行时标记（蓝/橙圈、`炊事帐篷·非武装人员保护区（禁射）` 标签）、简报/命令、剧情文本中**全部删除**。现在仅保留“不要对炊事帐篷/非武装人员开火”的叙述性约束，不再画保护区圈或宣称禁射。
+- **终局**：`final_mission_completes=true`。第二关胜利后直接完成战役进入战役记录（不再弹出基础游戏阶段 2 的坦克连换装/PT-91 界面）。PT-91 是基础游戏阶段 2 的换装车，并非本 Demo 新增；此修复在最终构建中，旧进度存档中已进入阶段 2 的不会回退。
+
+### 简报 / 弹窗 / 术语 / 缴获物
+- 简报使用 `west_undertow_act1_popups_v1.json` 的 `battle_briefings`：只留时间地点、敌情、我方、任务/约束、战斗参数；第一关情境约 66 字。
+- 弹窗：序章 6 张合并为 **3 页**；`pre_story` 第一关第 1/2/4 回合、第二关第 1/3 回合在战斗中暂停弹出；`post_story`/`clues` 在战后与档案界面接入。
+- **术语统一“界限”**：`鲁别日`→`界限`、`界线`→`界限`（仅普通词“边界线/临界线”保留）；阵营标签 `BPR“界限”支队`、`北约回收清理分队`。`node_formation_labels`/`enemy_formation_labels` 在数据里写中文实字，避免被 Ryo 旧 PO 覆盖回“鲁别日/联络组”。
+- **“朝向 → 对决”**：Ryo 的 `zh.po` 把 `FACES` 译作“朝向”（武器正面/朝向），按 Ryo 规则我们不改其包，而在自己的 `main.gd` 加载页 UI 渲染时把 `OperationSlate` 的“朝向”改为“对决”；实机加载页已显示“对决”。
+- **缴获物**：Gemini 第一幕 8 关共 20 件；本 Demo 只包含两关，所以当前为 **8 件**（第一关 3 + 第二关 5），其余 12 件绑 `ru1_mid`–`ru1_end`，未收录不是丢失。若希望 Demo 显示全部 20 件为锁定项需另加。
+- 剧情文本：除你提供/批准的缺弹两段、删“炊事帐篷完好”、你转来的 Gemini 关于北约清剿 BPR 的定稿、以及按你要求调整的第二关美军数量/目标描述外，**没有自行改写 Gemini 正文**。
+
+### 俄军强化 / 可选独立模组
+- `Payload/modpack/undertow_ru_aps/` 作为 Demo 的独立可选强化包（DLC 思路）：核心战役不依赖它也能跑；它提供：
+  - **Arena / Arena-M 主动防护系统**：原版 `aps_systems.json` 中 Arena/Arena-M/Afghanit/Zaslon 的 `top_dive` 拦截概率为 0；模组调整为 Arena 20%、Arena-M 30%、Afghanit 30%、Zaslon 20%，非攻顶拦截率保持原版（Arena 80、Arena-M 82）。按基础数据 Spike 只有 `SPIKE_LR2` 走攻顶，实际有效拦截约为 16%、25%（见 `ACCEPTANCE_TEST_v0.3.md` 数值表）；对非攻顶 ATGM/HEAT 有效。**这是俄军装备包改动，不影响北约 Trophy APS**；俄军装备菜单已过滤掉北约 Trophy（原版 `CampaignManager.vehicle_upgrades()` 未按阵营过滤，已修）。
+  - **俄军步兵升级补齐**：基础数据俄军班组原只有 `isr_drone`，而波兰/北约班组有 `isr_drone, warmate_lm, extra_at, improved_optics`。模组给俄军侦察/摩步/VDV/突击组增加：柳叶刀-3 巡飞弹（20 LP）、FPV 突击组 3×VT-40（30 LP）、额外反坦克弹药（15 LP）、改进光学观瞄（18 LP）；防空/反坦克/狙击有对应选项；图标复用原版（warmate_lm/fpv_drone/extra_at/improved_optics/manpad_reload）。
+  - 安装器默认把该模组装到 `user://mods/undertow_ru_aps`；可用 `install.cmd -SkipMod` 跳过（若之前安装过 Demo 版 APS，会按卸载逻辑移除并恢复同名旧目录）。后续若要做成可选 DLC 清单/单独安装器，需在安装层增强；但包结构已经是独立 `modpack`。
+
+### 存档 / 安装 / 兼容（B 方案）
+- **官方存档与读档完全沿用**：`campaign_save_ru.json(.bak)`、`battle_saves\`；不使用独立槽或自制 UI。
+- **一键安装/卸载**：根目录 `install.cmd` / `uninstall.cmd`；安装器自动找游戏、检查游戏是否运行、备份原版旧档/PCK、记录安装前状态；卸载恢复安装前 PCK/旧档/语言/环境并保留 Demo 进度归档。已在真实游戏（官方 0.8.6.2 基 + Steam 工坊 Ryo v1.0.6 item 3865243973）和 `testD` 往返实测通过（详见 `INSTALL_NOTES.md`、`ACCEPTANCE_TEST_v0.3.md`）。
+- **场景**：官方 0.8.6.2 单装（无 Ryo）、官方+工坊 Ryo v1.0.6、旧式 Ryo PCK 1.0.5、旧式 Ryo PCK 1.0.6（只有公开哈希，无真实样本未测）均按不锁 Ryo 版本设计；`expected_demo_pck_sha256` 必须为空（不同基 PCK 生成结果哈希不同）。
+- **Ryo 边界**：不打包 Ryo 的脚本/字体原件，也不修改玩家或工坊里的 Ryo 文件；PCK 内 `zh.po` 是**完整中文词库**（含经确认复用的 Ryo v1.0.5 基础译文 + 我们 220 条战役增量）与 Noto Sans SC 字体，口径与 `Installer/package.json` 的 `locale_pack_basis` / `locale_mode` 一致。因此不装 Ryo 时，通用界面与战役界面均为中文；装了 Ryo 后，Ryo 的 `user://locale/zh.po` 与工坊文件保持原样，同名界面词条以 Ryo 为准（所以会出现 FACES→朝向，已在我们战役 UI 修正），不会破坏 Ryo。卸载 Demo 后 Ryo 原样可用。
+- **安装顺序**：先卸 Demo → 再装/升级/卸载 Ryo → 再装 Demo（Ryo 安装器校验 PCK 哈希）。先装 Demo 后补 Ryo 会拒装；这是 Ryo 安装器限制。
+
+---
+
+## 二、验收状态摘要（2026-12-29 22:10）
+
+- **已实测**：第一关完整打到 16/16 胜利；VDV 首批解锁实机可见；第一关→第二关存档继承实机可见（继承的 4 坦克/6 配属现已按新上限 4/8 显示）；第二关旧 16 回合版完整通关（用户实机反馈难度可以）；最终 12 回合版、25 目标、NATO 北侧推进版在 `v03b_testC` 实机加载到回合 1/12（敌方 17 MV、无炊事圈、发电机标签贴近蓝圈）；加载页“对决”实机确认；真实 `install.cmd`/`uninstall.cmd` 往返通过。
+- **尚未整关重打/待人工确认**：最终 25 目标、12 回合版第二关的完整通关与新平衡手感；testC 中“支援栏已隐藏 VT-40”和“部署上限 4/8”的界面截图尚未逐项截取（代码/数据已校验）。最终 zip 安装器按 DeepSeek 审查改过 C#（PCK 路径 4 字节对齐、版本校验、流式写入）和 PowerShell 后，已在 `testD` 重新安装/启动/卸载验证（见第四节）。
+- 未覆盖/已知限制与完整逐项表见 `ACCEPTANCE_TEST_v0.3.md`。最终包与 SHA-256 见交付目录与 `SHA256SUMS.txt`。
+
+## 三、未纳入本次 Demo（后续/独立机制包）
+- 制导炮弹/制导火箭、步兵激光指示（红土地、S-8L/S-13L/S-25L）、FAB-3000、完整俄军加强/场外支援独立包：按用户与 Cpt.鲁讨论留后续。
+- 后续 VDV 批次、2S25、后续关卡 FPV 梯度（恢复 FPV 支援/给后续章节配额）、Lancet 夜战、Msta/Ka-52M/Su-34 关卡投放、联机/PVP。
+- 旧 v0.2 用户迁移、旧式 Ryo 1.0.6 PCK 实机、APS 实际拦截动画/战果、手动存档/读档全部步骤、战后报告少量英文页签（SUMMARY/FORCE/…）与战斗日志个别单位名/地名仍英文。
+
+## 四、DeepSeek 审查后的修复（2026-12-29 22:40）
+
+- **`-SkipMod` 已落实**：`Installer/Install-Demo.ps1` 新增 `[switch]$SkipMod`，`install.cmd -SkipMod` 实测 exit 0、不安装 `mods\undertow_ru_aps`，状态文件 `aps.installedByDemo=false` / `payload.modpack=false`。
+- **Steam App ID 统一为 5112150**：`DemoCommon.ps1` 的 Find-GameDir 注册表查询从错误的 1286220 改为 5112150（与 `appmanifest_5112150.acf`、工坊 Ryo 目录及 `package.json` 一致）；1286220 只是旧工作区所在目录，不是游戏 App。
+- **SHA256SUMS.txt 全量生成**：打包脚本遍历交付目录全部文件（除 `SHA256SUMS.txt` 自身），不再只列 11 个数据文件；包含 7 组 `.gdc/.gd.remap`、序章 PNG、Installer 脚本/`DemoPck.cs`、`install.cmd`/`uninstall.cmd`、全部文档。
+- **卸载提示补齐**：`Uninstall-Demo.ps1` 归档 `battle_saves` 后明确打印黄色警告：安装期间新产生的非 Demo 战斗存档已归档到 `archive_<stamp>\battle_saves`，卸载只恢复安装前备份，如需保留请手动拷回。`INSTALL_NOTES.md` 同步说明。
+- **PCK 写入器加固**（`Installer/DemoPck.cs`）：校验 pack version（2–3）与引擎主版本（必须 4，0.8.6.2 为 Godot 4.5.1 / PCK ver 3）；新建目录项按官方格式写入 NUL 终止并补齐 4 字节对齐的路径（实测官方 PCK 路径长度 84/88/84/84… 均为 4 的倍数）；大文件改为 FileStream 分块写入 + 增量 MD5，不再整文件 `ReadAllBytes`。
+- **其他**：无安装记录时检测旧 Demo 数据的探测条件改为精确匹配 `WESTERN UNDERTOW — DEMO`，不再用 `*DEMO*` 误拦别的 mod；`Remove-PathForce` 拆为默认严格抛错（用于恢复/安装关键文件）与 `-BestEffort`（仅临时文件清理）。
+- **4 个早期 P0 的当前状态（均已在 17:3x 修复并重编译）**：
+  1. `(21,17)` 铁路目标与坦克自爆：`_ru1_is_east_rail_hex` 现在排除 `RU1_RAIL_EMBANKMENT_HEX`，目标点不再算作禁行铁路；
+  2. ROE 漏绑非指挥单位：`_connect_player_vehicle_signals` 接入 `move_committed`→`_on_player_move_committed`，步兵/UGV 的移动回调也统一指向 `_on_player_move_committed`；
+  3. 读档丢状态：主存档快照新增 `ru1a_enemies_placed`、`ru1a_signal_placed`、`ru1_timeline_last_turn`，读档后调用 `_ru_restore_ru_map_markers()` 重建 A7/营地标记并重新查找 M113 信号车；
+  4. `campaign_map.gd` 空 `Callable()`：两处已改为 `Callable(self, "_show_next_pending_campaign_overlay")`。
+- **剧情口径核对**：`ru1_a_post_01`（《林场交火与信号车停火》）已明确北约装甲车过林线即向 BPR 人员开火清场；`ru1_a_post_02` 明确“清剿‘界限’营地、灭口 BPR 成员是首要目标，收回器材是第二件”；`ru1_b_post_02` 也明确“把知情的 BPR 人员一并清剿灭口，同时收回机密设备”。文档已补列 `ru1_a_post_01`。
+- **术语拍板**：按用户明确要求，统一采用 **“界限”**（限制的限），不是“界线”；`grep` 已无独立“界线/鲁别日”，保留普通词“边界线/临界线”。
+- **`enemy_forces.json` 的旧 `bpr_*` 模板**：`bpr_recon_screen`、`bpr_combat_group`、`bpr_tank_group`、`bpr_light_tank_group` 仍保留原版重装备/PMC 配置（重装 BPR 模板属于基础游戏通用数据；本 Demo 第二关用 `ru1_a` 手写编制，不套用这些模板）；后续第二幕若套用需先按盗匪定位裁剪，否则会穿帮。
+- **已验证**：`testD`（官方 0.8.6.2 PCK）用新 C# 写出对齐 PCK `15d415a7f26ade2dcaf54bae0360c77a0cedc7a1d3a2dfdeec93efffde16dc48`（870,483,212B）→ 游戏成功启动到主菜单（无 PCK 错误）→ 卸载恢复官方 `672ca247…`；`-SkipMod` 与默认 APS 两种安装均 exit 0。注意此哈希与旧对齐前 PCK 不同，属格式修复结果。
+- **仍未做/需说明**：没有在真实游戏里重跑最终安装（真实游戏当前为官方 0.8.6.2 基线，保留用户原档；最终 `install.cmd` 只在 `testD` 沙盒验证）；最终 25 目标/12 回合第二关未由我们整关重打；旧版 Ryo 1.0.5 PCK 基的新 C# 写入器未再重装验证（只用官方基）；真实环境里游戏 App ID 注册表路径受本机环境差异影响，仍保留全盘扫描兜底。
+
+## 封板前最终补丁（2026-12-29 22:50）
+
+- 配属车辆（BMP/BTR/无人车等）回合内越 A7 线现在会立即触发判负（补接 `move_committed`）。
+- 第二关 25 个敌军目标全部有独立槽位，不再有 5 个单位留在默认出生点。
+- 经济表移除隐藏的 `fpv_drone` 条目；第二关 BPR 仍会向营地核心靠拢（当前 AI 目标对全场生效，非封板阻塞项）。
+
+---
+
+## 下载与仓库说明
+
+- **GitHub Release 附件**：`WESTERN_UNDERTOW_DEMO.zip`（v0.3，约 17.0 MB；旧群链接继续有效；标签仍为 `demo-v0.1`）。
+- 发布页：<https://github.com/wisky097-136/SteelWolverines-zh-CN/releases/tag/demo-v0.1>
+- SHA-256：`bd3d526b7766ed899137b206d22f8165b8c4c8909c21cea141014e465d2301df`
+- 最终源码复核包（同日另行提供，不在 Demo 附件内）：`西线暗潮_最终源码复核包_2026-12-29.zip`，SHA-256 `a6e93ea40be4bc70b34af706f22d0910af441f770c5fe4935ffb7a398d5d7368`。
+- 安装顺序：**先装 Ryo（如需）→ 再装 Demo**；Demo 单装也可用。升级/卸载 Ryo 前先卸载 Demo。
+- 安装/卸载：解压后双击根目录 `install.cmd` / `uninstall.cmd`；不要在压缩软件里直接运行。
+- 真实游戏实测往返（2026-12-29 21:25）：官方原版基 `install.cmd` → PCK `3253a0fb…` → `uninstall.cmd` → 恢复官方 `672ca247…`；官方 0.8.6.2 单装与工坊 Ryo v1.0.6 共存均已验证。
+
+---
+
 # Steel Wolverines 简体中文润色版 v1.0.5 · CptLu 汉化
 
 面向 **Steel Wolverines: Modern Armored Combat**（Windows / Steam，0.8.6.2 Early Access）的非官方简体中文社区汉化，作者为 **CptLu**（GitHub：`Cpt-Ryo`）。这份汉化包只处理文字翻译、中文字体与运行时界面显示，不改动游戏数值、AI 或战斗规则，也与开发商无关。
